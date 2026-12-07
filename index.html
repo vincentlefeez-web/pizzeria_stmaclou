@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pizzeria Saint-Maclou — Pâte maison cuite sur pierre</title>
-<meta name="description" content="Pizzeria à Saint-Maclou : pâte à pizza faite maison et cuite sur pierre. Pizzas base tomate et base crème, spécialités normandes.">
+<title>Pizza Rocket — Pizzeria à Saint-Maclou · Pâte maison cuite sur pierre</title>
+<meta name="description" content="Pizza Rocket, pizzeria à Saint-Maclou : pâte à pizza faite maison et cuite sur pierre. Pizzas base tomate et base crème, spécialités normandes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -33,18 +33,24 @@
 
   /* Héro */
   header.hero{background:
-      radial-gradient(circle at 80% 30%, rgba(214,40,40,.35), transparent 45%),
-      linear-gradient(135deg,var(--jaune) 0%,#e9961a 100%);
+      linear-gradient(180deg,rgba(10,16,32,.55) 0%,rgba(10,16,32,.85) 100%),
+      url("assets/devanture-1.jpg") center 40%/cover;
     padding:90px 0 80px;text-align:center;position:relative;overflow:hidden}
   .hero .tag{display:inline-block;background:var(--nuit);color:var(--jaune);font-weight:800;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
-  .hero h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(3rem,9vw,6.5rem);line-height:.95;color:var(--nuit);margin:18px 0 10px}
-  .hero h1 em{font-style:normal;color:var(--rouge)}
-  .hero p{font-size:1.2rem;font-weight:600;color:var(--nuit);max-width:620px;margin:0 auto 30px}
+  .hero h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(3rem,9vw,6.5rem);line-height:.95;color:#fff;margin:18px 0 10px;text-shadow:0 0 18px rgba(120,190,255,.55)}
+  .hero h1 em{font-style:normal;color:var(--jaune);text-shadow:0 0 18px rgba(245,179,36,.5)}
+  .hero p{font-size:1.2rem;font-weight:600;color:#fff;max-width:620px;margin:0 auto 30px}
+  header.hero{padding:120px 0 110px}
   .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-  .hero .cta .ghost{border-color:var(--nuit);color:var(--nuit)}
-  .pizza-deco{position:absolute;font-size:9rem;opacity:.18;user-select:none}
-  .pizza-deco.a{left:-30px;top:20px;transform:rotate(-20deg)}
-  .pizza-deco.b{right:-20px;bottom:-30px;transform:rotate(25deg)}
+  .hero .cta .ghost{border-color:#fff;color:#fff}
+  /* Le lieu */
+  .lieu{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+  .lieu img{width:100%;border-radius:18px;box-shadow:0 14px 34px rgba(20,33,61,.25);display:block}
+  .lieu h2.titre{text-align:left}
+  .lieu p{color:var(--gris);margin-top:10px}
+  .lieu ul{list-style:none;margin-top:16px}
+  .lieu li{padding:6px 0;font-weight:600}
+  @media (max-width:800px){.lieu{grid-template-columns:1fr}.lieu h2.titre{text-align:center}}
 
   /* Atouts */
   .atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:-40px auto 0;position:relative}
@@ -108,20 +114,19 @@
 
 <nav>
   <div class="wrap">
-    <a href="#" class="logo">Pizzeria <span>St-Maclou</span></a>
+    <a href="#" class="logo">Pizza <span>Rocket</span> 🚀</a>
     <ul>
       <li><a href="#carte">La carte</a></li>
+      <li><a href="#lieu">Le lieu</a></li>
       <li><a href="#infos">Infos pratiques</a></li>
     </ul>
-    <a href="#infos" class="btn" style="padding:8px 18px">Commander</a>
+    <a href="tel:+33785880018" class="btn" style="padding:8px 18px">📞 Commander</a>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="pizza-deco a">🍕</div>
-  <div class="pizza-deco b">🍕</div>
   <div class="wrap">
-    <span class="tag">Saint-Maclou · Normandie</span>
+    <span class="tag">Pizza Rocket · Saint-Maclou</span>
     <h1>Pâte faite maison<br><em>cuite sur pierre</em></h1>
     <p>40 pizzas, base tomate ou base crème, avec nos spécialités aux fromages normands.</p>
     <div class="cta">
@@ -158,6 +163,21 @@
   </div>
 </section>
 
+<section id="lieu" style="padding-top:0">
+  <div class="wrap lieu">
+    <img src="assets/devanture-2.jpg" alt="La devanture de Pizza Rocket à Saint-Maclou, illuminée le soir, avec sa terrasse couverte" loading="lazy">
+    <div>
+      <h2 class="titre">Bienvenue chez Pizza Rocket</h2>
+      <p>Repérez nos enseignes lumineuses en arrivant à Saint-Maclou : une salle vitrée et une terrasse couverte pour savourer votre pizza sur place, ou un passage rapide pour l'emporter.</p>
+      <ul>
+        <li>🍽️ Salle et terrasse couverte</li>
+        <li>🥡 Vente à emporter</li>
+        <li>🔥 Pizzas cuites sur pierre devant vous</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section id="infos" class="infos">
   <div class="wrap">
     <h2 class="titre">Infos pratiques</h2>
@@ -166,23 +186,20 @@
       <div class="info">
         <h3>📞 Commander</h3>
         <p>Appelez-nous, votre pizza sera prête à votre arrivée.</p>
-        <a class="btn" href="tel:+33000000000">00 00 00 00 00</a><br>
-        <span class="a-completer">À compléter : n° de téléphone</span>
+        <a class="btn" href="tel:+33785880018">07 85 88 00 18</a>
       </div>
       <div class="info">
         <h3>🕒 Horaires</h3>
         <table>
-          <tr><td>Lundi</td><td>Fermé</td></tr>
-          <tr><td>Mardi – Jeudi</td><td>18h – 21h30</td></tr>
-          <tr><td>Vendredi – Samedi</td><td>18h – 22h</td></tr>
-          <tr><td>Dimanche</td><td>18h – 21h30</td></tr>
+          <tr><td>Mardi – Vendredi</td><td>12h – 13h30<br>18h – 21h</td></tr>
+          <tr><td>Samedi</td><td>18h – 21h</td></tr>
+          <tr><td>Dimanche – Lundi</td><td>Fermé</td></tr>
         </table>
-        <span class="a-completer">À compléter : horaires réels</span>
       </div>
       <div class="info">
         <h3>📍 Adresse</h3>
-        <p>Adresse de la pizzeria<br>27210 Saint-Maclou</p>
-        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Saint-Maclou+27210" target="_blank" rel="noopener">Itinéraire</a><br>
+        <p>Pizza Rocket<br>Adresse de la pizzeria<br>27210 Saint-Maclou</p>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Pizza+Rocket+Saint-Maclou+27210" target="_blank" rel="noopener">Itinéraire</a><br>
         <span class="a-completer">À compléter : adresse exacte</span>
       </div>
     </div>
@@ -190,7 +207,7 @@
 </section>
 
 <footer>
-  © <span id="annee"></span> Pizzeria Saint-Maclou · Pâte à pizza faite maison et cuite sur pierre
+  © <span id="annee"></span> Pizza Rocket · Saint-Maclou · Pâte à pizza faite maison et cuite sur pierre
 </footer>
 
 <script>

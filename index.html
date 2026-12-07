@@ -108,6 +108,36 @@
     header.hero{padding:70px 0 70px}
     .grille{grid-template-columns:1fr}
   }
+
+  /* Commande en ligne */
+  .ajout{margin-top:10px;border:0;background:var(--nuit);color:#fff;font:inherit;font-weight:800;font-size:.85rem;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .ajout:hover{background:var(--rouge)}
+  .ajout .qte{display:inline-block;background:var(--jaune);color:var(--nuit);border-radius:999px;padding:0 7px;margin-left:6px}
+  #commande{background:#fff}
+  .cmd{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .cmd .panneau{background:var(--creme);border-radius:16px;padding:24px}
+  .cmd h3{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;color:var(--nuit);letter-spacing:.5px;margin-bottom:12px}
+  .etape{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--rouge);color:#fff;font-family:Inter;font-size:.9rem;font-weight:800;margin-right:8px;vertical-align:middle}
+  .panier-ligne{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eadfca}
+  .panier-ligne .n{flex:1;font-weight:600}
+  .panier-ligne button{width:28px;height:28px;border-radius:50%;border:2px solid var(--nuit);background:#fff;font-weight:800;cursor:pointer}
+  .total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:800;color:var(--nuit);margin-top:12px}
+  .jours,.creneaux{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .choix{border:2px solid #d9cdb5;background:#fff;font:inherit;font-weight:700;font-size:.9rem;padding:8px 12px;border-radius:10px;cursor:pointer;text-align:center}
+  .choix small{display:block;font-weight:600;color:var(--gris);font-size:.75rem}
+  .choix.actif{border-color:var(--rouge);background:var(--rouge);color:#fff}
+  .choix.actif small{color:#ffe3e3}
+  .choix:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+  .service{font-size:.8rem;font-weight:800;color:var(--gris);text-transform:uppercase;letter-spacing:.5px;margin:4px 0 6px;width:100%}
+  .champ{width:100%;padding:11px 14px;border:2px solid #d9cdb5;border-radius:10px;font:inherit;margin-bottom:10px;background:#fff}
+  .champ:focus{outline:none;border-color:var(--jaune)}
+  .envoi{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .envoi .btn{border:0;cursor:pointer;font:inherit;font-weight:800}
+  .btn.wa{background:#25d366}
+  .btn[disabled]{opacity:.4;cursor:not-allowed;transform:none}
+  .aide{font-size:.85rem;color:var(--gris);margin-top:10px}
+  .recap{background:#fff;border:2px dashed var(--jaune);border-radius:12px;padding:12px 14px;margin:12px 0;font-size:.9rem;white-space:pre-line}
+  @media (max-width:800px){.cmd{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -117,10 +147,11 @@
     <a href="#" class="logo">Pizza <span>Rocket</span> 🚀</a>
     <ul>
       <li><a href="#carte">La carte</a></li>
+      <li><a href="#commande">Commander en ligne</a></li>
       <li><a href="#lieu">Le lieu</a></li>
       <li><a href="#infos">Infos pratiques</a></li>
     </ul>
-    <a href="tel:+33785880018" class="btn" style="padding:8px 18px">📞 Commander</a>
+    <a href="#commande" class="btn" style="padding:8px 18px">🛒 Commander</a>
   </div>
 </nav>
 
@@ -130,9 +161,9 @@
     <h1>Pâte faite maison<br><em>cuite sur pierre</em></h1>
     <p>40 pizzas, base tomate ou base crème, avec nos spécialités aux fromages normands.</p>
     <div class="cta">
-      <a href="#carte" class="btn">Voir la carte</a>
-      <a href="#infos" class="btn ghost">Horaires &amp; contact</a>
-    </div>
+      <a href="#commande" class="btn">Commander en ligne</a>
+      <a href="#carte" class="btn ghost">Voir la carte</a>
+          </div>
   </div>
 </header>
 
@@ -148,7 +179,7 @@
 <section id="carte">
   <div class="wrap">
     <h2 class="titre">Notre carte</h2>
-    <p class="sous-titre">Toutes nos pizzas font 31 cm de diamètre.</p>
+    <p class="sous-titre">Toutes nos pizzas font 31 cm de diamètre. Cliquez sur « + Ajouter » pour composer votre commande.</p>
 
     <div class="outils">
       <button class="onglet actif" data-filtre="tout">Toutes</button>
@@ -160,6 +191,37 @@
 
     <div id="menu"></div>
     <p class="carte-pdf"><a href="assets/carte.png" target="_blank">📄 Voir la carte originale</a></p>
+  </div>
+</section>
+
+<section id="commande">
+  <div class="wrap">
+    <h2 class="titre">Commander en ligne</h2>
+    <p class="sous-titre">Choisissez vos pizzas et votre heure de retrait, on s'occupe du reste.</p>
+    <div class="cmd">
+      <div class="panneau">
+        <h3><span class="etape">1</span>Votre panier</h3>
+        <div id="panier"></div>
+        <div class="total"><span>Total</span><span id="total">0,00 €</span></div>
+        <p class="aide" style="margin-top:14px"><a href="#carte">← Ajouter des pizzas depuis la carte</a></p>
+      </div>
+      <div class="panneau">
+        <h3><span class="etape">2</span>Heure de retrait</h3>
+        <div class="jours" id="jours"></div>
+        <div class="creneaux" id="creneaux"></div>
+        <h3 style="margin-top:6px"><span class="etape">3</span>Vos coordonnées</h3>
+        <input class="champ" id="nom" placeholder="Votre nom *" autocomplete="name">
+        <input class="champ" id="tel" type="tel" placeholder="Votre téléphone *" autocomplete="tel">
+        <input class="champ" id="note" placeholder="Remarque (sans oignons, bien cuite…)">
+        <div class="recap" id="recap" hidden></div>
+        <div class="envoi">
+          <a class="btn" id="envoi-sms" href="#">📩 Envoyer par SMS</a>
+          <a class="btn wa" id="envoi-wa" href="#" target="_blank" rel="noopener">💬 Envoyer par WhatsApp</a>
+        </div>
+        <p class="aide" id="aide">Ajoutez au moins une pizza, choisissez un créneau et indiquez votre nom et votre téléphone.</p>
+        <p class="aide">Votre commande est envoyée à la pizzeria, qui vous la confirme par message. Règlement sur place au retrait.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -261,6 +323,7 @@ const VIANDES = /jambon|chorizo|merguez|lardons|steak|viande|kebab|poulet|andoui
 const NORMANDS = /livarot|pont-l'évêque|camembert|pays d'auge|normande/i;
 
 let filtre = "tout", recherche = "";
+const panier = {};
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
 
 function rendu(){
@@ -285,7 +348,8 @@ function rendu(){
       const el = document.createElement("div");
       el.className = "pizza" + (cle==="creme" ? " creme" : "");
       el.innerHTML = `<div class="ligne"><h4>${nom}${note?`<small>(${note})</small>`:""}</h4><span class="pts"></span><span class="prix">${prix} €</span></div>
-        <p>${ing}${veg?'<span class="badge">Sans viande</span>':""}${nor?'<span class="badge normand">Normande</span>':""}</p>`;
+        <p>${ing}${veg?'<span class="badge">Sans viande</span>':""}${nor?'<span class="badge normand">Normande</span>':""}</p>
+        <button class="ajout" data-nom="${nom}">+ Ajouter${panier[nom]?`<span class="qte">${panier[nom]}</span>`:""}</button>`;
       grille.appendChild(el);
     });
     menu.appendChild(bloc);
@@ -300,6 +364,103 @@ document.querySelectorAll(".onglet").forEach(b=>b.addEventListener("click",()=>{
 document.querySelector(".recherche").addEventListener("input",e=>{recherche=e.target.value.trim(); rendu();});
 document.getElementById("annee").textContent = new Date().getFullYear();
 rendu();
+
+/* ---------- Commande en ligne ---------- */
+const TEL = "33785880018";
+const PRIX = {}; Object.values(PIZZAS).flat().forEach(([n,p])=>PRIX[n]=parseFloat(p.replace(",",".")));
+let jourChoisi = null, heureChoisie = null;
+const euros = v => v.toFixed(2).replace(".",",")+" €";
+// Horaires : 0=dimanche … 6=samedi ; créneaux de retrait toutes les 15 min
+const SERVICES = {2:[["12:00","13:30"],["18:00","21:00"]],3:[["12:00","13:30"],["18:00","21:00"]],4:[["12:00","13:30"],["18:00","21:00"]],5:[["12:00","13:30"],["18:00","21:00"]],6:[["18:00","21:00"]]};
+const DELAI_MIN = 20; // temps de préparation minimum
+const JOURS = ["dim.","lun.","mar.","mer.","jeu.","ven.","sam."];
+const MOIS = ["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."];
+const aMin = h => {const [a,b]=h.split(":").map(Number);return a*60+b};
+const enH = m => String(Math.floor(m/60)).padStart(2,"0")+"h"+String(m%60).padStart(2,"0");
+
+function creneauxDuJour(d){
+  const svc = SERVICES[d.getDay()]; if(!svc) return [];
+  const now = new Date(), memeJour = d.toDateString()===now.toDateString();
+  const mini = now.getHours()*60+now.getMinutes()+DELAI_MIN;
+  return svc.map(([deb,fin])=>{
+    const l=[]; for(let m=aMin(deb)+15;m<=aMin(fin);m+=15) l.push({m, ok: !memeJour || m>=mini});
+    return {deb,fin,l};
+  });
+}
+function joursOuverts(){
+  const l=[], d=new Date(); d.setHours(0,0,0,0);
+  for(let i=0;l.length<6 && i<14;i++){
+    const j=new Date(d); j.setDate(d.getDate()+i);
+    const c=creneauxDuJour(j); if(c.some(s=>s.l.some(x=>x.ok))) l.push(j);
+  }
+  return l;
+}
+function rendreJours(){
+  const box=document.getElementById("jours"); box.innerHTML="";
+  const auj=new Date().toDateString(), dem=new Date(Date.now()+864e5).toDateString();
+  joursOuverts().forEach(j=>{
+    if(!jourChoisi) jourChoisi=j;
+    const b=document.createElement("button"); b.className="choix"+(j.toDateString()===jourChoisi.toDateString()?" actif":"");
+    const lab = j.toDateString()===auj?"Aujourd'hui":j.toDateString()===dem?"Demain":JOURS[j.getDay()];
+    b.innerHTML=`${lab}<small>${j.getDate()} ${MOIS[j.getMonth()]}</small>`;
+    b.onclick=()=>{jourChoisi=j;heureChoisie=null;rendreJours();rendreCreneaux();majEnvoi();};
+    box.appendChild(b);
+  });
+}
+function rendreCreneaux(){
+  const box=document.getElementById("creneaux"); box.innerHTML="";
+  if(!jourChoisi) return;
+  creneauxDuJour(jourChoisi).forEach(s=>{
+    const t=document.createElement("div"); t.className="service";
+    t.textContent=(aMin(s.deb)<15*60?"Midi":"Soir")+" · "+s.deb.replace(":","h")+" – "+s.fin.replace(":","h"); box.appendChild(t);
+    s.l.forEach(({m,ok})=>{
+      const b=document.createElement("button"); b.className="choix"+(heureChoisie===m?" actif":""); b.textContent=enH(m); b.disabled=!ok;
+      b.onclick=()=>{heureChoisie=m;rendreCreneaux();majEnvoi();}; box.appendChild(b);
+    });
+  });
+}
+function rendrePanier(){
+  const box=document.getElementById("panier"); box.innerHTML=""; let t=0;
+  const noms=Object.keys(panier);
+  if(!noms.length) box.innerHTML='<p class="aide">Votre panier est vide.</p>';
+  noms.forEach(n=>{
+    t+=PRIX[n]*panier[n];
+    const r=document.createElement("div"); r.className="panier-ligne";
+    r.innerHTML=`<button aria-label="Retirer">−</button><strong>${panier[n]}</strong><button aria-label="Ajouter">+</button><span class="n">${n}</span><span>${euros(PRIX[n]*panier[n])}</span>`;
+    const [moins,plus]=r.querySelectorAll("button");
+    moins.onclick=()=>changer(n,-1); plus.onclick=()=>changer(n,1);
+    box.appendChild(r);
+  });
+  document.getElementById("total").textContent=euros(t);
+  return t;
+}
+function changer(n,delta){
+  panier[n]=(panier[n]||0)+delta; if(panier[n]<=0) delete panier[n];
+  rendrePanier(); rendu(); majEnvoi();
+}
+function majEnvoi(){
+  const total=Object.keys(panier).reduce((a,n)=>a+PRIX[n]*panier[n],0);
+  const nom=document.getElementById("nom").value.trim(), tel=document.getElementById("tel").value.trim(), note=document.getElementById("note").value.trim();
+  const pret = total>0 && heureChoisie!==null && nom && tel.replace(/\D/g,"").length>=10;
+  const sms=document.getElementById("envoi-sms"), wa=document.getElementById("envoi-wa"), recap=document.getElementById("recap");
+  [sms,wa].forEach(b=>b.toggleAttribute("disabled",!pret));
+  document.getElementById("aide").hidden=pret;
+  if(!pret){recap.hidden=true; sms.href=wa.href="#"; return;}
+  const j=jourChoisi;
+  const txt=`🍕 COMMANDE PIZZA ROCKET\n`+
+    Object.keys(panier).map(n=>`${panier[n]} x ${n} (${euros(PRIX[n]*panier[n])})`).join("\n")+
+    `\nTotal : ${euros(total)}\n\n🕒 Retrait : ${JOURS[j.getDay()]} ${j.getDate()} ${MOIS[j.getMonth()]} à ${enH(heureChoisie)}\n👤 ${nom} – ${tel}`+(note?`\n📝 ${note}`:"");
+  recap.textContent=txt; recap.hidden=false;
+  const body=encodeURIComponent(txt);
+  sms.href=`sms:+${TEL}${/iPhone|iPad|Mac/.test(navigator.userAgent)?"&":"?"}body=${body}`;
+  wa.href=`https://wa.me/${TEL}?text=${body}`;
+}
+document.getElementById("menu").addEventListener("click",e=>{
+  const b=e.target.closest(".ajout"); if(b) changer(b.dataset.nom,1);
+});
+["nom","tel","note"].forEach(id=>document.getElementById(id).addEventListener("input",majEnvoi));
+document.querySelectorAll(".envoi .btn").forEach(b=>b.addEventListener("click",e=>{if(b.hasAttribute("disabled")) e.preventDefault();}));
+rendrePanier(); rendreJours(); rendreCreneaux(); majEnvoi();
 </script>
 </body>
 </html>

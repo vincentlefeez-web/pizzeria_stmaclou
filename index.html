@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Saint-Maclou — Pâte maison cuite sur pierre</title>
+<meta name="description" content="Pizzeria à Saint-Maclou : pâte à pizza faite maison et cuite sur pierre. Pizzas base tomate et base crème, spécialités normandes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --jaune:#f5b324; --jaune-clair:#fbd26a; --rouge:#d62828; --nuit:#14213d;
+    --creme:#fff8ec; --texte:#1d1d1d; --gris:#5c5c5c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--texte);background:var(--creme);line-height:1.5}
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* Navigation */
+  nav{position:sticky;top:0;z-index:10;background:var(--nuit);color:#fff}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+  nav .logo{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;letter-spacing:1px;text-decoration:none}
+  nav .logo span{color:var(--jaune)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{text-decoration:none;font-weight:600;font-size:.95rem}
+  nav ul a:hover{color:var(--jaune)}
+  .btn{display:inline-block;background:var(--rouge);color:#fff;text-decoration:none;font-weight:800;padding:12px 24px;border-radius:999px;transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:transparent;border:2px solid #fff}
+
+  /* Héro */
+  header.hero{background:
+      radial-gradient(circle at 80% 30%, rgba(214,40,40,.35), transparent 45%),
+      linear-gradient(135deg,var(--jaune) 0%,#e9961a 100%);
+    padding:90px 0 80px;text-align:center;position:relative;overflow:hidden}
+  .hero .tag{display:inline-block;background:var(--nuit);color:var(--jaune);font-weight:800;font-size:.85rem;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;border-radius:999px}
+  .hero h1{font-family:"Bebas Neue",sans-serif;font-size:clamp(3rem,9vw,6.5rem);line-height:.95;color:var(--nuit);margin:18px 0 10px}
+  .hero h1 em{font-style:normal;color:var(--rouge)}
+  .hero p{font-size:1.2rem;font-weight:600;color:var(--nuit);max-width:620px;margin:0 auto 30px}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero .cta .ghost{border-color:var(--nuit);color:var(--nuit)}
+  .pizza-deco{position:absolute;font-size:9rem;opacity:.18;user-select:none}
+  .pizza-deco.a{left:-30px;top:20px;transform:rotate(-20deg)}
+  .pizza-deco.b{right:-20px;bottom:-30px;transform:rotate(25deg)}
+
+  /* Atouts */
+  .atouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin:-40px auto 0;position:relative}
+  .atout{background:#fff;border-radius:16px;padding:24px;box-shadow:0 10px 30px rgba(20,33,61,.12);text-align:center}
+  .atout .ico{font-size:2.2rem}
+  .atout h3{font-family:"Bebas Neue",sans-serif;font-size:1.6rem;color:var(--nuit);margin:6px 0 4px;letter-spacing:.5px}
+  .atout p{color:var(--gris);font-size:.95rem}
+
+  section{padding:80px 0}
+  h2.titre{font-family:"Bebas Neue",sans-serif;font-size:clamp(2.4rem,6vw,3.6rem);color:var(--nuit);text-align:center;letter-spacing:1px}
+  .sous-titre{text-align:center;color:var(--gris);margin:4px 0 30px}
+
+  /* Carte */
+  .outils{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;align-items:center;margin-bottom:30px}
+  .onglet{border:2px solid var(--nuit);background:#fff;color:var(--nuit);font:inherit;font-weight:800;padding:10px 20px;border-radius:999px;cursor:pointer}
+  .onglet.actif{background:var(--nuit);color:var(--jaune)}
+  .recherche{flex:1 1 260px;max-width:340px;padding:11px 18px;border:2px solid #ddd;border-radius:999px;font:inherit}
+  .recherche:focus{outline:none;border-color:var(--jaune)}
+  .bloc{margin-bottom:40px}
+  .bloc-titre{display:flex;align-items:center;gap:12px;background:var(--nuit);color:#fff;border-radius:12px;padding:12px 20px;margin-bottom:18px}
+  .bloc-titre h3{font-family:"Bebas Neue",sans-serif;font-size:1.9rem;letter-spacing:1px}
+  .bloc-titre small{margin-left:auto;color:var(--jaune);font-weight:800}
+  .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .pizza{background:#fff;border-radius:12px;padding:16px 18px;border-left:5px solid var(--jaune);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+  .pizza.creme{border-left-color:#e8dcc4}
+  .pizza .ligne{display:flex;align-items:baseline;gap:8px}
+  .pizza h4{font-family:"Bebas Neue",sans-serif;font-size:1.45rem;color:var(--rouge);letter-spacing:.5px}
+  .pizza h4 small{font-family:Inter,sans-serif;font-size:.75rem;color:var(--gris);font-weight:600;margin-left:4px}
+  .pizza .pts{flex:1;border-bottom:2px dotted #ccc;transform:translateY(-5px)}
+  .pizza .prix{font-weight:800;color:var(--nuit);white-space:nowrap}
+  .pizza p{font-size:.9rem;color:var(--gris);font-style:italic}
+  .badge{display:inline-block;font-size:.7rem;font-weight:800;background:#e9f5e1;color:#2f6b12;padding:2px 8px;border-radius:999px;margin-left:6px;font-style:normal;vertical-align:middle}
+  .badge.normand{background:#fde8e8;color:var(--rouge)}
+  .vide{text-align:center;color:var(--gris);padding:30px}
+  .carte-pdf{text-align:center;margin-top:10px}
+  .carte-pdf a{font-weight:700;color:var(--nuit)}
+
+  /* Infos */
+  .infos{background:var(--nuit);color:#fff}
+  .infos h2.titre{color:var(--jaune)}
+  .infos .sous-titre{color:#c9cfdc}
+  .cartes-infos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .info{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:26px}
+  .info h3{font-family:"Bebas Neue",sans-serif;font-size:1.7rem;color:var(--jaune);letter-spacing:.5px;margin-bottom:8px}
+  .info table{width:100%;border-collapse:collapse}
+  .info td{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .info td:last-child{text-align:right;font-weight:600}
+  .a-completer{display:inline-block;background:var(--jaune);color:var(--nuit);font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:6px;margin-top:10px}
+  .info .btn{margin-top:14px}
+
+  footer{background:#0c1426;color:#8f99ad;text-align:center;padding:26px 0;font-size:.85rem}
+
+  @media (max-width:640px){
+    nav ul{display:none}
+    header.hero{padding:70px 0 70px}
+    .grille{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Pizzeria <span>St-Maclou</span></a>
+    <ul>
+      <li><a href="#carte">La carte</a></li>
+      <li><a href="#infos">Infos pratiques</a></li>
+    </ul>
+    <a href="#infos" class="btn" style="padding:8px 18px">Commander</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="pizza-deco a">🍕</div>
+  <div class="pizza-deco b">🍕</div>
+  <div class="wrap">
+    <span class="tag">Saint-Maclou · Normandie</span>
+    <h1>Pâte faite maison<br><em>cuite sur pierre</em></h1>
+    <p>40 pizzas, base tomate ou base crème, avec nos spécialités aux fromages normands.</p>
+    <div class="cta">
+      <a href="#carte" class="btn">Voir la carte</a>
+      <a href="#infos" class="btn ghost">Horaires &amp; contact</a>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="atouts">
+    <div class="atout"><div class="ico">🫓</div><h3>Pâte maison</h3><p>Préparée chaque jour sur place.</p></div>
+    <div class="atout"><div class="ico">🔥</div><h3>Cuite sur pierre</h3><p>Une pâte croustillante et moelleuse.</p></div>
+    <div class="atout"><div class="ico">🧀</div><h3>Saveurs normandes</h3><p>Livarot, Pont-l'Évêque, Camembert…</p></div>
+    <div class="atout"><div class="ico">📏</div><h3>Ø 31 cm</h3><p>Une taille généreuse pour chaque pizza.</p></div>
+  </div>
+</div>
+
+<section id="carte">
+  <div class="wrap">
+    <h2 class="titre">Notre carte</h2>
+    <p class="sous-titre">Toutes nos pizzas font 31 cm de diamètre.</p>
+
+    <div class="outils">
+      <button class="onglet actif" data-filtre="tout">Toutes</button>
+      <button class="onglet" data-filtre="tomate">🍅 Base tomate</button>
+      <button class="onglet" data-filtre="creme">🥛 Base crème</button>
+      <button class="onglet" data-filtre="veggie">🌱 Sans viande</button>
+      <input class="recherche" type="search" placeholder="Chercher un ingrédient (chèvre, kebab…)" aria-label="Rechercher une pizza ou un ingrédient">
+    </div>
+
+    <div id="menu"></div>
+    <p class="carte-pdf"><a href="assets/carte.png" target="_blank">📄 Voir la carte originale</a></p>
+  </div>
+</section>
+
+<section id="infos" class="infos">
+  <div class="wrap">
+    <h2 class="titre">Infos pratiques</h2>
+    <p class="sous-titre">Sur place ou à emporter</p>
+    <div class="cartes-infos">
+      <div class="info">
+        <h3>📞 Commander</h3>
+        <p>Appelez-nous, votre pizza sera prête à votre arrivée.</p>
+        <a class="btn" href="tel:+33000000000">00 00 00 00 00</a><br>
+        <span class="a-completer">À compléter : n° de téléphone</span>
+      </div>
+      <div class="info">
+        <h3>🕒 Horaires</h3>
+        <table>
+          <tr><td>Lundi</td><td>Fermé</td></tr>
+          <tr><td>Mardi – Jeudi</td><td>18h – 21h30</td></tr>
+          <tr><td>Vendredi – Samedi</td><td>18h – 22h</td></tr>
+          <tr><td>Dimanche</td><td>18h – 21h30</td></tr>
+        </table>
+        <span class="a-completer">À compléter : horaires réels</span>
+      </div>
+      <div class="info">
+        <h3>📍 Adresse</h3>
+        <p>Adresse de la pizzeria<br>27210 Saint-Maclou</p>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Saint-Maclou+27210" target="_blank" rel="noopener">Itinéraire</a><br>
+        <span class="a-completer">À compléter : adresse exacte</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="annee"></span> Pizzeria Saint-Maclou · Pâte à pizza faite maison et cuite sur pierre
+</footer>
+
+<script>
+const PIZZAS = {
+  tomate: [
+    ["Pizza Enfant","6,00","Sauce tomate, mozzarella, jambon (petite pizza)"],
+    ["Margherita","10,50","Sauce tomate, mozzarella, origan"],
+    ["Regina","11,50","Sauce tomate, mozzarella, jambon, origan"],
+    ["Chorizo","11,50","Sauce tomate, mozzarella, chorizo, origan"],
+    ["Reine","12,00","Sauce tomate, mozzarella, jambon, champignons, origan"],
+    ["Chef","12,00","Sauce tomate, mozzarella, jambon, œuf, origan"],
+    ["Orientale","12,00","Sauce tomate, mozzarella, merguez ou chorizo, œuf, olives, origan, poivrons"],
+    ["3 Fromages","12,00","Sauce tomate, mozzarella, gorgonzola, parmesan, origan"],
+    ["Paysanna","12,00","Sauce tomate, mozzarella, lardons, oignons, œuf, origan"],
+    ["Végétarienne","12,50","Sauce tomate, mozzarella, artichauts, poivrons, oignons, champignons, origan, tomate, câpres, huile d'olive"],
+    ["Calzone","12,50","Sauce tomate, fromage, jambon, œuf, crème, origan","chausson"],
+    ["Chèvre","13,00","Sauce tomate, mozzarella, lardons, oignons, fromage de chèvre, origan"],
+    ["Saumon","13,00","Sauce tomate, mozzarella, saumon, crème, origan, pita"],
+    ["Méga Fromage","13,50","Sauce tomate, mozzarella, parmesan, chèvre, gorgonzola, emmental, raclette, cheddar, camembert, origan"],
+    ["Speed","13,00","Sauce tomate, mozzarella, crème, jambon, chorizo, poivrons, origan"],
+    ["Chrono","12,00","Sauce tomate, mozzarella, jambon, oignons, parmesan, origan"],
+    ["Tex Rodeo","13,50","Sauce tomate, mozzarella, chorizo, viande hachée, oignons, poivrons"],
+    ["Pita Rocket","13,00","Sauce tomate, mozzarella, viande kebab, oignons, poivrons, sauce blanche, origan","chausson"],
+    ["Boursinette","13,00","Sauce tomate, steak haché, œuf, Boursin, mozzarella, origan"],
+    ["Sicilienne","12,50","Sauce tomate, câpres, olives, tomates fraîches, anchois, huile d'olive, origan"],
+    ["Bike","13,50","Sauce tomate, mozzarella, oignons, jambon, poivrons, parmesan, crème, gorgonzola, origan"],
+    ["Méga Rocket","13,50","Sauce tomate, mozzarella, steak haché, viande kebab, oignons, œuf, origan, sauce blanche"],
+    ["Pizzo Thon","12,50","Sauce tomate, mozzarella, thon, poivrons, pita, origan"],
+    ["Américaine","13,50","Sauce tomate, mozzarella, steak haché, chorizo, poivrons, cheddar, sauce américaine, origan"],
+    ["Bolo","12,50","Sauce tomate, mozzarella, steak haché, œuf, origan"],
+    ["Buffalo","12,50","Sauce tomate, mozzarella, steak haché, poivron, œuf, sauce barbecue, origan"],
+    ["Polinette","13,50","Sauce tomate, mozzarella, jambon, lardons, crème, œuf, champignons, emmental, origan"],
+    ["Cochonette","13,50","Sauce tomate, mozzarella, lardons, jambon fumé, tomate fraîche, sauce barbecue, origan"],
+    ["Burger","13,50","Sauce tomate, mozzarella, viande hachée, oignons, sauce barbecue, cornichons, cheddar, origan"]
+  ],
+  creme: [
+    ["L'Alsacienne","12,00","Crème, emmental, lardons, oignons, origan"],
+    ["Normande","12,00","Crème, mozzarella, lardons, oignons, œuf, origan"],
+    ["Montagnarde","13,50","Crème, mozzarella, pommes de terre, raclette, lardons, oignons, persillade"],
+    ["Tartiflette","13,50","Crème, mozzarella, pommes de terre, lardons, fromage à tartiflette, oignons, persillade"],
+    ["Livarot","13,50","Crème, mozzarella, jambon, Livarot, origan"],
+    ["Pont-l'Évêque","13,50","Crème, mozzarella, lardons, Pont-l'Évêque, origan"],
+    ["Camembert","13,50","Crème, mozzarella, jambon, pommes de terre, Camembert, origan"],
+    ["Campagnarde","13,50","Crème, mozzarella, oignons, pommes de terre, andouillette, champignons, œuf, emmental, persillade"],
+    ["Forestière","13,50","Crème, mozzarella, jambon, champignons, œuf, emmental, origan"],
+    ["Pays d'Auge","13,50","Crème, mozzarella, poulet, oignons, lardons, œuf, origan"],
+    ["Savoyarde","13,50","Crème, mozzarella, pommes de terre, oignons, jambon fumé, fromage à tartiflette, persillade"]
+  ]
+};
+const VIANDES = /jambon|chorizo|merguez|lardons|steak|viande|kebab|poulet|andouillette|saumon|thon|anchois/i;
+const NORMANDS = /livarot|pont-l'évêque|camembert|pays d'auge|normande/i;
+
+let filtre = "tout", recherche = "";
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+
+function rendu(){
+  const menu = document.getElementById("menu");
+  menu.innerHTML = "";
+  let total = 0;
+  [["tomate","Les fonds tomate"],["creme","Les fonds crème"]].forEach(([cle,titre])=>{
+    if (filtre==="tomate" && cle!=="tomate") return;
+    if (filtre==="creme" && cle!=="creme") return;
+    const liste = PIZZAS[cle].filter(([nom,,ing])=>{
+      if (filtre==="veggie" && VIANDES.test(ing)) return false;
+      return !recherche || norm(nom+" "+ing).includes(norm(recherche));
+    });
+    if (!liste.length) return;
+    total += liste.length;
+    const bloc = document.createElement("div");
+    bloc.className = "bloc";
+    bloc.innerHTML = `<div class="bloc-titre"><h3>${titre}</h3><small>Ø 31 cm</small></div><div class="grille"></div>`;
+    const grille = bloc.querySelector(".grille");
+    liste.forEach(([nom,prix,ing,note])=>{
+      const veg = !VIANDES.test(ing), nor = NORMANDS.test(nom+" "+ing);
+      const el = document.createElement("div");
+      el.className = "pizza" + (cle==="creme" ? " creme" : "");
+      el.innerHTML = `<div class="ligne"><h4>${nom}${note?`<small>(${note})</small>`:""}</h4><span class="pts"></span><span class="prix">${prix} €</span></div>
+        <p>${ing}${veg?'<span class="badge">Sans viande</span>':""}${nor?'<span class="badge normand">Normande</span>':""}</p>`;
+      grille.appendChild(el);
+    });
+    menu.appendChild(bloc);
+  });
+  if (!total) menu.innerHTML = '<p class="vide">Aucune pizza ne correspond à votre recherche.</p>';
+}
+
+document.querySelectorAll(".onglet").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".onglet").forEach(x=>x.classList.remove("actif"));
+  b.classList.add("actif"); filtre = b.dataset.filtre; rendu();
+}));
+document.querySelector(".recherche").addEventListener("input",e=>{recherche=e.target.value.trim(); rendu();});
+document.getElementById("annee").textContent = new Date().getFullYear();
+rendu();
+</script>
+</body>
+</html>
